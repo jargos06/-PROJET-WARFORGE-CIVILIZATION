@@ -1,52 +1,59 @@
 import { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
+import { createDiorama } from '../services/dioramaFactory';
 import type { MapData } from '../types';
-import { mapTerrainColors } from '../utils/map';
 
-export function MapViewer({ map, className = '' }: { map: MapData; className?: string }) {
+export function MapViewer({ map, className = '', label = 'Aperçu 3D de la carte' }: { map: MapData; className?: string; label?: string }) {
   const mountRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const mount = mountRef.current;
     if (!mount) return;
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color('#0d1218');
-    const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 1000);
-    camera.position.set(map.size * 0.9, map.size * 0.9, map.size * 0.9);
+    scene.background = new THREE.Color('#070a0e');
+    scene.fog = new THREE.Fog('#070a0e', map.size * 1.2, map.size * 3);
+    const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 1000);
+    camera.position.set(map.size * 0.85, map.size * 0.75, map.size * 0.85);
     const renderer = new THREE.WebGLRenderer({ antialias: true });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.shadowMap.enabled = true;
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.15;
     mount.appendChild(renderer.domElement);
+
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    const environment = pmrem.fromScene(new RoomEnvironment(), 0.04);
+    scene.environment = environment.texture;
+
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
-    scene.add(new THREE.HemisphereLight('#dce8ef', '#16202a', 2));
-    const light = new THREE.DirectionalLight('#ffffff', 3);
-    light.position.set(20, 40, 20);
-    scene.add(light);
-    const geometries = new Set<THREE.BufferGeometry>();
-    const materials = new Set<THREE.Material>();
+    controls.target.set(0, 0, 0);
+    controls.maxPolarAngle = Math.PI / 2.1;
+    controls.minDistance = 4;
+    controls.maxDistance = map.size * 3;
 
-    map.cells.forEach((cell, index) => {
-      const x = index % map.size;
-      const y = Math.floor(index / map.size);
-      const height = cell.terrain === 'eau' ? 0.08 : cell.terrain === 'roche' ? 0.8 : 0.3;
-      const geometry = new THREE.BoxGeometry(0.92, height, 0.92);
-      const material = new THREE.MeshStandardMaterial({ color: mapTerrainColors[cell.terrain], roughness: 0.85 });
-      const mesh = new THREE.Mesh(geometry, material);
-      mesh.position.set(x - map.size / 2, height / 2, y - map.size / 2);
-      scene.add(mesh);
-      geometries.add(geometry);
-      materials.add(material);
-      if (cell.city || cell.resource || cell.unit) {
-        const markerGeometry = cell.city ? new THREE.CylinderGeometry(0.18, 0.22, 0.8, 8) : new THREE.SphereGeometry(0.18, 8, 8);
-        const markerMaterial = new THREE.MeshStandardMaterial({ color: cell.city ? '#f5f0dc' : cell.resource ? '#f5c84b' : '#72adff' });
-        const marker = new THREE.Mesh(markerGeometry, markerMaterial);
-        marker.position.set(x - map.size / 2, height + 0.45, y - map.size / 2);
-        scene.add(marker);
-        geometries.add(markerGeometry);
-        materials.add(markerMaterial);
-      }
-    });
+    scene.add(new THREE.HemisphereLight('#dce8ef', '#16202a', 1.8));
+    const sunlight = new THREE.DirectionalLight('#fff4df', 3.2);
+    sunlight.position.set(20, 40, 20);
+    sunlight.castShadow = true;
+    sunlight.shadow.mapSize.set(1024, 1024);
+    scene.add(sunlight);
+    const fill = new THREE.DirectionalLight('#82b7ff', 0.8);
+    fill.position.set(-20, 12, -20);
+    scene.add(fill);
+
+    const ground = new THREE.Mesh(
+      new THREE.PlaneGeometry(map.size * 4, map.size * 4),
+      new THREE.MeshStandardMaterial({ color: '#0a0f14', roughness: 1 }),
+    );
+    ground.rotation.x = -Math.PI / 2;
+    ground.position.y = -0.35;
+    ground.receiveShadow = true;
+    scene.add(ground);
+    scene.add(createDiorama(map));
 
     const resize = () => {
       const width = mount.clientWidth;
@@ -70,12 +77,23 @@ export function MapViewer({ map, className = '' }: { map: MapData; className?: s
       observer?.disconnect();
       window.removeEventListener('resize', resize);
       controls.dispose();
+      const geometries = new Set<THREE.BufferGeometry>();
+      const materials = new Set<THREE.Material>();
+      scene.traverse((object) => {
+        if (object instanceof THREE.Mesh || object instanceof THREE.Line) {
+          geometries.add(object.geometry);
+          const objectMaterials = Array.isArray(object.material) ? object.material : [object.material];
+          objectMaterials.forEach((material) => materials.add(material));
+        }
+      });
       geometries.forEach((geometry) => geometry.dispose());
       materials.forEach((material) => material.dispose());
+      environment.dispose();
+      pmrem.dispose();
       renderer.dispose();
       if (mount.contains(renderer.domElement)) mount.removeChild(renderer.domElement);
     };
   }, [map]);
 
-  return <div ref={mountRef} className={className} role="img" aria-label="Aperçu 3D de la carte" />;
+  return <div ref={mountRef} className={className} role="img" aria-label={label} />;
 }

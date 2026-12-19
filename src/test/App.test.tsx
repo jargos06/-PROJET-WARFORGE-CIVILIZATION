@@ -8,6 +8,7 @@ import { useStudioStore } from '../store/useStudioStore';
 import { createAsset } from '../utils/assetFactory';
 
 vi.mock('../components/ModelViewer', () => ({ ModelViewer: () => null }));
+vi.mock('../components/MapViewer', () => ({ MapViewer: () => null }));
 
 function renderAt(route = '/') {
   return render(

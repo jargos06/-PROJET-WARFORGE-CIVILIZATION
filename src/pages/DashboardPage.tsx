@@ -1,18 +1,12 @@
 import { ArrowRight, Boxes, Database, Sparkles } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { ModelViewer } from '../components/ModelViewer';
+import { MapViewer } from '../components/MapViewer';
 import { Button, Panel } from '../components/ui';
 import { modules } from '../data/modules';
 import { useStudioStore } from '../store/useStudioStore';
-import type { GameAsset } from '../types';
+import { createMap, generateMap } from '../utils/map';
 
-const heroModel: GameAsset['model'] = {
-  kind: 'vehicule',
-  color: '#4b91f5',
-  accentColor: '#b9d7ff',
-  scale: 1.25,
-  wireframe: false,
-};
+const heroMap = generateMap(createMap(12), 42);
 
 export function DashboardPage() {
   const assets = useStudioStore((state) => state.assets);
@@ -43,13 +37,13 @@ export function DashboardPage() {
           </div>
           <div className="animate-float-slow relative">
             <div className="absolute inset-10 rounded-full bg-ice-500/20 blur-3xl" />
-            <ModelViewer
-              model={heroModel}
-              label="Aperçu 3D d’un véhicule Warforge"
+            <MapViewer
+              map={heroMap}
+              label="Diorama 3D Warforge"
               className="relative h-[320px] w-full overflow-hidden rounded-2xl border border-white/10 bg-graphite-950/60 shadow-glow sm:h-[380px]"
             />
             <div className="absolute bottom-4 left-4 rounded-lg border border-white/10 bg-graphite-950/80 px-3 py-2 font-display text-xs font-semibold uppercase tracking-[0.18em] text-ice-300 backdrop-blur">
-              Blindé // MK I
+              Secteur // 07
             </div>
           </div>
         </div>
