@@ -10,7 +10,7 @@ export function SettingsPage() {
       <div>
         <p className="text-xs font-bold tracking-[0.18em] text-ice-400">CONFIGURATION</p>
         <h1 className="mt-2 text-3xl font-bold text-slate-100">Paramètres</h1>
-        <p className="mt-3 text-sm text-slate-400">Les préférences de cette phase sont conservées localement dans le navigateur.</p>
+        <p className="mt-3 text-sm text-slate-400">Les assets et civilisations sont conservés dans IndexedDB sur cet appareil.</p>
       </div>
 
       <section className="rounded-xl border border-graphite-700 bg-graphite-850 p-6">
@@ -39,7 +39,7 @@ export function SettingsPage() {
 
       <section className="rounded-xl border border-graphite-700 bg-graphite-850 p-6">
         <h2 className="font-semibold text-slate-200">Préférences locales</h2>
-        <p className="mt-2 text-sm leading-6 text-slate-500">Aucune donnée de création n’est encore stockée. Les réglages d’interface utilisent le stockage local du navigateur.</p>
+        <p className="mt-2 text-sm leading-6 text-slate-500">Les créations sont stockées dans IndexedDB. Les réglages d’interface utilisent le stockage local du navigateur et restent disponibles hors ligne.</p>
         <button
           type="button"
           onClick={() => setSidebarCollapsed(false)}

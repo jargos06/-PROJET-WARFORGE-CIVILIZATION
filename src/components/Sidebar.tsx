@@ -5,6 +5,7 @@ import {
   PanelLeftOpen,
   Settings,
   Shield,
+  Sparkles,
   X,
 } from 'lucide-react';
 import { NavLink } from 'react-router-dom';
@@ -19,6 +20,7 @@ type SidebarProps = {
 
 const primaryLinks = [
   { label: 'Tableau de bord', path: '/', icon: LayoutDashboard },
+  { label: 'Générateur', path: '/generation', icon: Sparkles },
   ...modules.map((module) => ({ label: module.label, path: module.path, icon: module.icon })),
   { label: 'Paramètres', path: '/parametres', icon: Settings },
 ];

@@ -1,19 +1,20 @@
 # WARFORGE CIVILIZATION
 
-Studio de création de contenu pour un jeu de stratégie et de civilisation 3D.
+Studio local de création de contenu pour un jeu de stratégie et de civilisation 3D.
 
-## Phase 1 — Interface, navigation et architecture
+## Fonctionnalités implémentées
 
-Le socle comprend :
-
-- React, TypeScript et Vite.
-- Tailwind CSS avec une interface graphite, acier et bleu froid.
-- React Router pour la navigation entre les modules.
-- Zustand pour les préférences d’interface persistantes.
-- Un tableau de bord et les 14 entrées de navigation prévues.
-- Une mise en page responsive pour ordinateur et mobile.
-
-Les pages de création sont encore structurelles : leurs outils seront implémentés et testés dans les phases suivantes.
+- Interface React, TypeScript, Vite et Tailwind CSS.
+- Navigation responsive et tableau de bord.
+- Civilisations avec drapeau, palette, époque, architecture, technologie et avantages.
+- Éditeur d’assets avec modèles 3D Three.js, couleurs, échelle, filaire et statistiques.
+- Bibliothèque avec recherche, filtres, favoris, collections, duplication, suppression et import JSON.
+- Persistance des créations dans IndexedDB, avec repli local pour les tests.
+- Générateur de textures PBR : diffuse, normale, rugosité, occlusion, hauteur et métal.
+- Éditeur de terrain avec pinceaux, height map et aperçu 3D.
+- Éditeur de cartes carrées ou hexagonales avec génération procédurale et vue 3D.
+- Générateur procédural cohérent avec la civilisation sélectionnée.
+- Exports JSON, ZIP, GLB, OBJ et cartes PNG PBR.
 
 ## Commandes
 
@@ -23,16 +24,11 @@ npm run dev
 npm run build
 npm run lint
 npm test
+npm audit
 ```
 
-## Feuille de route
+## Limites actuelles
 
-1. Interface, navigation et architecture.
-2. Bibliothèque et création des unités.
-3. Véhicules, aviation et machines.
-4. Éditeur de textures PBR.
-5. Éditeur de terrain 3D.
-6. Éditeur de cartes stratégiques.
-7. Génération procédurale.
-8. Importation, exportation et optimisation.
-9. Tests complets et stabilisation.
+- Import/export FBX non inclus, Three.js ne fournissant pas d’exportateur FBX natif.
+- Animations et modèles 3D externes non importés ; les modèles sont générés par primitives.
+- L’intégration d’une IA locale de génération reste à connecter au générateur procédural.

@@ -8,6 +8,7 @@ import { Sidebar } from './Sidebar';
 const pageLabels: Record<string, string> = {
   '/': 'Tableau de bord',
   '/parametres': 'Paramètres',
+  '/generation': 'Générateur procédural',
 };
 
 modules.forEach((module) => {
@@ -19,7 +20,9 @@ export function AppLayout() {
   const sidebarCollapsed = useSettingsStore((state) => state.sidebarCollapsed);
   const toggleSidebar = useSettingsStore((state) => state.toggleSidebar);
   const location = useLocation();
-  const pageLabel = pageLabels[location.pathname] ?? 'Page introuvable';
+  const pageLabel = location.pathname.startsWith('/editeur/')
+    ? 'Éditeur d’asset'
+    : pageLabels[location.pathname] ?? 'Page introuvable';
 
   return (
     <div className="min-h-screen bg-graphite-900 text-slate-200">
