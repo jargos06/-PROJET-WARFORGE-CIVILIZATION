@@ -23,7 +23,7 @@ function addOutline(group: THREE.Group) {
     );
     outline.position.copy(mesh.position);
     outline.rotation.copy(mesh.rotation);
-    outline.scale.copy(mesh.scale).multiplyScalar(1.045);
+    outline.scale.copy(mesh.scale).multiplyScalar(1.02);
     mesh.parent?.add(outline);
   });
 }
@@ -64,12 +64,13 @@ export function ModelViewer({ model, label, className = '' }: ModelViewerProps) 
     renderer.shadowMap.enabled = true;
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.15;
+    renderer.toneMappingExposure = 1;
     mount.appendChild(renderer.domElement);
 
     const pmrem = new THREE.PMREMGenerator(renderer);
     const environment = pmrem.fromScene(new RoomEnvironment(), 0.04);
     scene.environment = environment.texture;
+    scene.environmentIntensity = 0.6;
 
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
@@ -78,12 +79,12 @@ export function ModelViewer({ model, label, className = '' }: ModelViewerProps) 
     controls.maxDistance = 12;
     controls.maxPolarAngle = Math.PI / 2.1;
 
-    scene.add(new THREE.HemisphereLight('#dce8ef', '#16202a', 1.6));
-    const sunlight = new THREE.DirectionalLight('#fff4df', 3.2);
+    scene.add(new THREE.HemisphereLight('#dce8ef', '#16202a', 1));
+    const sunlight = new THREE.DirectionalLight('#fff4df', 2.4);
     sunlight.position.set(4, 8, 5);
     sunlight.castShadow = true;
     scene.add(sunlight);
-    const fill = new THREE.DirectionalLight('#82b7ff', 0.8);
+    const fill = new THREE.DirectionalLight('#82b7ff', 0.4);
     fill.position.set(-4, 3, -5);
     scene.add(fill);
 

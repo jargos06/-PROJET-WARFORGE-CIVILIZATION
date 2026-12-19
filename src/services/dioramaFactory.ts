@@ -1,7 +1,14 @@
 import * as THREE from 'three';
-import type { MapData } from '../types';
-import { mapTerrainColors } from '../utils/map';
+import type { MapData, MapTerrain } from '../types';
 import { createModel } from './modelFactory';
+
+const dioramaColors: Record<MapTerrain, string> = {
+  herbe: '#2f5d3a',
+  sable: '#8a6f45',
+  roche: '#4f5860',
+  neige: '#aebec8',
+  eau: '#1f4f66',
+};
 
 function addTree(parent: THREE.Group, x: number, y: number, z: number, scale: number, variant: number) {
   const trunk = new THREE.Mesh(
@@ -12,19 +19,29 @@ function addTree(parent: THREE.Group, x: number, y: number, z: number, scale: nu
   trunk.castShadow = true;
   parent.add(trunk);
 
-  const foliage = new THREE.MeshStandardMaterial({ color: variant % 2 ? '#2f6b3a' : '#3f7d4e', roughness: 0.92 });
-  for (let level = 0; level < 2; level += 1) {
-    const cone = new THREE.Mesh(new THREE.ConeGeometry((0.36 - level * 0.08) * scale, (0.72 - level * 0.1) * scale, 7), foliage);
-    cone.position.set(x, y + (0.68 + level * 0.34) * scale, z);
-    cone.castShadow = true;
-    parent.add(cone);
+  const foliage = new THREE.MeshStandardMaterial({ color: variant % 2 ? '#1f4d2c' : '#2f6b3a', roughness: 0.92 });
+  if (variant % 3 === 0) {
+    for (let level = 0; level < 2; level += 1) {
+      const cone = new THREE.Mesh(new THREE.ConeGeometry((0.36 - level * 0.08) * scale, (0.72 - level * 0.1) * scale, 7), foliage);
+      cone.position.set(x, y + (0.68 + level * 0.34) * scale, z);
+      cone.castShadow = true;
+      parent.add(cone);
+    }
+  } else {
+    for (let level = 0; level < 3; level += 1) {
+      const sphere = new THREE.Mesh(new THREE.SphereGeometry((0.28 - level * 0.04) * scale, 8, 6), foliage);
+      sphere.position.set(x + (level - 1) * 0.12 * scale, y + (0.65 + level * 0.18) * scale, z + (level % 2 ? 0.1 : -0.1) * scale);
+      sphere.scale.set(1, 0.85, 1);
+      sphere.castShadow = true;
+      parent.add(sphere);
+    }
   }
 }
 
 function addRock(parent: THREE.Group, x: number, y: number, z: number, scale: number, rotation: number) {
   const rock = new THREE.Mesh(
     new THREE.DodecahedronGeometry(0.36 * scale, 0),
-    new THREE.MeshStandardMaterial({ color: '#6f7780', roughness: 0.96, metalness: 0.05 }),
+    new THREE.MeshStandardMaterial({ color: '#59616a', roughness: 0.96, metalness: 0.05 }),
   );
   rock.position.set(x, y + 0.2 * scale, z);
   rock.rotation.set(rotation, rotation * 0.7, rotation * 0.3);
@@ -37,7 +54,7 @@ function addRock(parent: THREE.Group, x: number, y: number, z: number, scale: nu
 function addBuilding(parent: THREE.Group, x: number, y: number, z: number, variant: number) {
   const walls = new THREE.Mesh(
     new THREE.BoxGeometry(0.58, 0.68, 0.58),
-    new THREE.MeshStandardMaterial({ color: variant % 2 ? '#8a8172' : '#9a8f7a', roughness: 0.86 }),
+    new THREE.MeshStandardMaterial({ color: variant % 2 ? '#6f675c' : '#7a7062', roughness: 0.86 }),
   );
   walls.position.set(x, y + 0.34, z);
   walls.castShadow = true;
@@ -46,7 +63,7 @@ function addBuilding(parent: THREE.Group, x: number, y: number, z: number, varia
 
   const roof = new THREE.Mesh(
     new THREE.ConeGeometry(0.46, 0.36, 4),
-    new THREE.MeshStandardMaterial({ color: variant % 2 ? '#5b4638' : '#4b5560', roughness: 0.82 }),
+    new THREE.MeshStandardMaterial({ color: variant % 2 ? '#3f332b' : '#35404a', roughness: 0.82 }),
   );
   roof.position.set(x, y + 0.86, z);
   roof.rotation.y = Math.PI / 4;
@@ -55,7 +72,7 @@ function addBuilding(parent: THREE.Group, x: number, y: number, z: number, varia
 
   const windowMesh = new THREE.Mesh(
     new THREE.BoxGeometry(0.13, 0.18, 0.025),
-    new THREE.MeshStandardMaterial({ color: '#ffd58a', emissive: '#ffb347', emissiveIntensity: 0.65 }),
+    new THREE.MeshStandardMaterial({ color: '#ffd58a', emissive: '#ffb347', emissiveIntensity: 0.4 }),
   );
   windowMesh.position.set(x, y + 0.38, z + 0.3);
   parent.add(windowMesh);
@@ -102,7 +119,7 @@ export function createDiorama(map: MapData): THREE.Group {
     const noise = Math.sin(x * 1.9 + z * 2.7) * 0.08 + Math.sin(x * 4.1 - z * 3.3) * 0.035;
     positions.setY(index, baseHeight + noise);
 
-    const color = new THREE.Color(mapTerrainColors[cell.terrain]);
+    const color = new THREE.Color(dioramaColors[cell.terrain]);
     const shade = 0.82 + ((Math.sin(x * 12.9 + z * 78.2) + 1) / 2) * 0.18;
     color.multiplyScalar(shade);
     colors.push(color.r, color.g, color.b);
@@ -124,7 +141,7 @@ export function createDiorama(map: MapData): THREE.Group {
     if (cell.terrain === 'eau') {
       const water = new THREE.Mesh(
         new THREE.PlaneGeometry(0.98, 0.98),
-        new THREE.MeshStandardMaterial({ color: '#2b6f8a', roughness: 0.18, metalness: 0.25, transparent: true, opacity: 0.88 }),
+        new THREE.MeshStandardMaterial({ color: '#173f52', roughness: 0.18, metalness: 0.25, transparent: true, opacity: 0.88 }),
       );
       water.rotation.x = -Math.PI / 2;
       water.position.set(x, -0.08, z);
@@ -157,7 +174,7 @@ export function createDiorama(map: MapData): THREE.Group {
   });
 
   if (map.grid === 'carree') {
-    const grid = new THREE.GridHelper(size, size, '#596572', '#343d46');
+    const grid = new THREE.GridHelper(size, size, '#3a4652', '#252d36');
     grid.position.y = 0.03;
     group.add(grid);
   }

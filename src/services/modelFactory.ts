@@ -75,8 +75,8 @@ export function createModel(kind: ModelKind, color: string, accentColor: string)
     addMesh(group, new THREE.CylinderGeometry(0.11, 0.11, 0.25, 12), dark, [2.25, 1.7, 0], [0, 0, Math.PI / 2]);
 
     const stripe = new THREE.MeshStandardMaterial({ color: '#8f1d24', roughness: 0.5, metalness: 0.25 });
-    addMesh(group, new THREE.BoxGeometry(0.45, 0.75, 0.03), stripe, [-0.55, 1.05, 1.03]);
-    addMesh(group, new THREE.BoxGeometry(0.45, 0.75, 0.03), stripe, [-0.55, 1.05, -1.03]);
+    addMesh(group, new THREE.BoxGeometry(0.45, 0.75, 0.03), stripe, [-0.55, 1.05, 1.09]);
+    addMesh(group, new THREE.BoxGeometry(0.45, 0.75, 0.03), stripe, [-0.55, 1.05, -1.09]);
 
     const lightMaterial = new THREE.MeshStandardMaterial({ color: '#ffe6a3', emissive: '#ffb347', emissiveIntensity: 0.8 });
     addMesh(group, new THREE.BoxGeometry(0.12, 0.16, 0.22), lightMaterial, [1.5, 1.05, 0.65]);
