@@ -37,17 +37,17 @@ export function Sidebar({ collapsed, mobileOpen, onNavigate, onToggleCollapse }:
         />
       )}
       <aside
-        className={`fixed inset-y-0 left-0 z-40 flex w-72 flex-col border-r border-graphite-700 bg-graphite-900 transition-all duration-200 lg:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-40 flex w-72 flex-col border-r border-white/10 bg-graphite-950/90 backdrop-blur-xl transition-all duration-200 lg:translate-x-0 ${
           collapsed ? 'lg:w-20' : 'lg:w-72'
         } ${mobileOpen ? 'translate-x-0' : '-translate-x-full'}`}
       >
-        <div className={`flex h-16 items-center border-b border-graphite-700 ${collapsed ? 'lg:justify-center lg:px-0' : 'justify-between'} px-4`}>
+        <div className={`flex h-16 items-center border-b border-white/10 ${collapsed ? 'lg:justify-center lg:px-0' : 'justify-between'} px-4`}>
           <NavLink to="/" onClick={onNavigate} className="flex items-center gap-3" aria-label="WARFORGE CIVILIZATION — accueil">
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-ice-500/30 bg-ice-500/10 text-ice-300">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-ice-400/40 bg-ice-500/10 text-ice-300 shadow-glow">
               <Shield size={20} />
             </span>
             <span className={collapsed ? 'lg:hidden' : ''}>
-              <span className="block text-sm font-bold tracking-[0.16em] text-slate-100">WARFORGE</span>
+              <span className="block font-display text-sm font-bold uppercase tracking-[0.16em] text-slate-100">WARFORGE</span>
               <span className="block text-[10px] font-medium tracking-[0.28em] text-ice-400">CIVILIZATION</span>
             </span>
           </NavLink>
@@ -71,7 +71,7 @@ export function Sidebar({ collapsed, mobileOpen, onNavigate, onToggleCollapse }:
                     collapsed ? 'lg:justify-center lg:px-0' : ''
                   } ${
                     isActive
-                      ? 'border-ice-500/30 bg-ice-500/10 text-ice-300'
+                      ? 'border-ice-400/40 bg-ice-500/10 text-ice-300 shadow-glow'
                       : 'border-transparent text-slate-400 hover:bg-graphite-800 hover:text-slate-100'
                   }`
                 }
@@ -83,7 +83,7 @@ export function Sidebar({ collapsed, mobileOpen, onNavigate, onToggleCollapse }:
           })}
         </nav>
 
-        <div className={`border-t border-graphite-700 p-3 ${collapsed ? 'lg:flex lg:justify-center' : ''}`}>
+        <div className={`border-t border-white/10 p-3 ${collapsed ? 'lg:flex lg:justify-center' : ''}`}>
           <div className={`flex items-center gap-3 rounded-lg bg-graphite-850 px-3 py-2 text-xs text-slate-400 ${collapsed ? 'lg:bg-transparent lg:p-0' : ''}`}>
             <HardDrive size={16} className="shrink-0 text-ice-400" />
             <span className={collapsed ? 'lg:hidden' : ''}>Stockage local actif</span>
