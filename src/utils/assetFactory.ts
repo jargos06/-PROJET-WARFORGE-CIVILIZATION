@@ -84,8 +84,8 @@ export function createAsset(category: AssetCategory, civilization?: Civilization
     stats: { attaque: 10, defense: 10, vitesse: 10, sante: 10 },
     model: {
       kind: modelKindByCategory[category],
-      color: civilization?.primaryColor ?? '#4b91f5',
-      accentColor: civilization?.secondaryColor ?? '#9cc8ff',
+      color: civilization?.primaryColor ?? '#4a5560',
+      accentColor: civilization?.secondaryColor ?? '#8a97a5',
       scale: 1,
       wireframe: false,
     },
