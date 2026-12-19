@@ -1,11 +1,13 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { AppRoutes } from '../App';
 import { useSettingsStore } from '../store/useSettingsStore';
 import { useStudioStore } from '../store/useStudioStore';
 import { createAsset } from '../utils/assetFactory';
+
+vi.mock('../components/ModelViewer', () => ({ ModelViewer: () => null }));
 
 function renderAt(route = '/') {
   return render(
